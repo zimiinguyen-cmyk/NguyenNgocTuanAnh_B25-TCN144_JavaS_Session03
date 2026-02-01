@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="UTF-8">
+    <head>
+        <meta charset="vi">
+        <title>Mượn sách</title>
+    </head>
+    <body>
+        <script>
+            let soLanThanhCong = 0;
+let soLanThatBai = 0;
+
+while (true) {
+    let traLoi = prompt("Có yêu cầu gia hạn mới không? (có/không)");
+
+    if (traLoi === "không") {
+        break;
+    }
+
+    if (traLoi !== "có") {
+        console.log("Vui lòng nhập 'có' hoặc 'không'");
+        continue;
+    }
+
+    let tenBanDoc = prompt("Nhập tên bạn đọc:");
+    let tenSach = prompt("Nhập tên sách:");
+
+    let ngayDaMuon;
+    do {
+        ngayDaMuon = +prompt("Nhập số ngày đã mượn hiện tại (>= 1):");
+    } while (!Number.isInteger(ngayDaMuon) || ngayDaMuon < 1);
+
+    let ngayGiaHan;
+    do {
+        ngayGiaHan = +prompt("Nhập số ngày muốn gia hạn thêm (>= 1):");
+    } while (!Number.isInteger(ngayGiaHan) || ngayGiaHan < 1);
+
+    let tongNgay = ngayDaMuon + ngayGiaHan;
+
+    if (tongNgay > 60) {
+        console.log("Không được gia hạn: Tổng thời gian vượt quá 60 ngày tối đa");
+        soLanThatBai++;
+    } else if (ngayDaMuon > 45) {
+        console.log("Không được gia hạn: Đã mượn quá lâu (>45 ngày)");
+        soLanThatBai++;
+    } else if (tongNgay <= 30) {
+        console.log("Gia hạn thành công");
+        soLanThanhCong++;
+    } else {
+        console.log("Không được gia hạn");
+        soLanThatBai++;
+    }
+}
+
+console.log("===== THỐNG KÊ CA LÀM VIỆC =====");
+console.log("Số lần gia hạn thành công: " + soLanThanhCong);
+console.log("Số lần gia hạn không thành công: " + soLanThatBai);
+
+        </script>
+    </body>
+</html>
